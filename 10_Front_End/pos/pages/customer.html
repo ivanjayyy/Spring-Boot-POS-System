@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Management</title>
+    <link rel="stylesheet" href="../css/customer-style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">POS System</div>
+    <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a class="active" href="customer.html">Customer</a>
+        <a href="item.html">Item</a>
+        <a href="place-order.html">Order</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <h1>Customer Management</h1>
+
+    <div class="card">
+        <h2>Customer Details</h2>
+
+        <form class="form">
+            <input type="text" id="id" placeholder="Customer ID">
+            <input type="text" id="name" placeholder="Customer Name">
+            <input type="text" id="address" placeholder="Customer Address">
+        </form>
+
+        <div class="actions">
+            <button class="btn primary" onclick="saveCustomer()">Add</button>
+            <button class="btn warning" onclick="updateCustomer()">Update</button>
+            <button class="btn danger" onclick="deleteCustomer()">Delete</button>
+            <button class="btn" onclick="clearCustomer()">Clear</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Customer List</h2>
+
+        <table id="customer-table">
+            <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Address</th>
+            </tr>
+            </thead>
+            <tbody id="customer-list"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../js/customer-script.js"></script>
+</body>
+</html>

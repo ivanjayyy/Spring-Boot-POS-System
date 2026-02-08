@@ -1,0 +1,83 @@
+/* ---------- Global Styles ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+    background-color: #1e293b;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+/* ---------- Main Container ---------- */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- Navigation Cards ---------- */
+.nav-cards {
+    display: flex;
+    gap: 30px;
+}
+
+.card {
+    background-color: #ffffff;
+    width: 220px;
+    padding: 25px;
+    text-align: center;
+    text-decoration: none;
+    color: #1e293b;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background-color: #e2e8f0;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+    color: #475569;
+}

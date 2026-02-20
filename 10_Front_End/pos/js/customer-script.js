@@ -5,7 +5,7 @@ $(document).ready(function () {
 })
 
 function saveCustomer() {
-    const id=$('#id').val()
+    // const id=$('#id').val()
     const name=$('#name').val()
     const address=$('#address').val()
     $.ajax({
@@ -13,19 +13,23 @@ function saveCustomer() {
         method:'POST',
         contentType:'application/json',
         data:JSON.stringify({
-            "id":id,
+            // "id":id,
             "name":name,
             "address":address
         }),
         success:function (response) {
-            console.log(response)
+            console.log(response.status)
+            console.log(response.message)
             getAllCustomer()
             clearCustomer()
-            alert("Customer saved successfully!")
+            alert(response.message)
         },
-        error:function (error) {
-            console.log(error)
-            alert("Something went wrong!")
+        error: function(error) {
+            const msg = error.responseJSON?.message || "Something went wrong";
+            const stts = error.responseJSON?.status
+            console.log(stts);
+            console.log(msg);
+            alert(msg);
         }
     })
 }
@@ -43,14 +47,18 @@ function updateCustomer(){
             "address":address
         }),
         success:function (response) {
-            console.log(response)
+            console.log(response.status)
+            console.log(response.message)
             getAllCustomer()
             clearCustomer()
-            alert("Customer updated successfully!")
+            alert(response.message)
         },
-        error:function (error) {
-            console.log(error)
-            alert("Something went wrong!")
+        error: function(error) {
+            const msg = error.responseJSON?.message || "Something went wrong";
+            const stts = error.responseJSON?.status
+            console.log(stts);
+            console.log(msg);
+            alert(msg);
         }
     })
 }
@@ -60,14 +68,18 @@ function deleteCustomer() {
         url:baseUrl + '/'+id,
         method:'DELETE',
         success:function (response) {
-            console.log(response)
+            console.log(response.status)
+            console.log(response.message)
             getAllCustomer()
             clearCustomer()
-            alert("Customer deleted successfully!")
+            alert(response.message)
         },
-        error:function (error) {
-            console.log(error)
-            alert("Something went wrong!")
+        error: function(error) {
+            const msg = error.responseJSON?.message || "Something went wrong";
+            const stts = error.responseJSON?.status
+            console.log(stts);
+            console.log(msg);
+            alert(msg);
         }
     })
 }
@@ -78,15 +90,21 @@ function getAllCustomer() {
         url:baseUrl,
         method:'GET',
         success:function (response) {
-            for(let customer of response){
+            for(let customer of response.data){
                 const row ="<tr><td>"+customer.id+"</td><td>"+customer.name+"</td><td>"+customer.address+"</td></tr>"
                 $('#customer-list').append(row)
             }
 
+            console.log(response.status)
+            console.log(response.message)
+
         },
-        error:function (error) {
-            console.log(error)
-            alert("Something went wrong!")
+        error: function(error) {
+            const msg = error.responseJSON?.message || "Something went wrong";
+            const stts = error.responseJSON?.status
+            console.log(stts);
+            console.log(msg);
+            alert(msg);
         }
     })
 }

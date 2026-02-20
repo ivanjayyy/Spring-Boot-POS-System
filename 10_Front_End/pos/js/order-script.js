@@ -23,14 +23,14 @@ function loadCustomers() {
     $.get(customerUrl, function (response) {
         const dropdown = $("#order-customer").empty();
         dropdown.append("<option value=''>-- Select Customer --</option>");
-        response.forEach(c => dropdown.append(`<option value='${c.id}'>${c.name}</option>`));
+        response.data.forEach(c => dropdown.append(`<option value='${c.id}'>${c.name}</option>`));
     });
 }
 
 // ------------------ Load Items ------------------
 function loadItems() {
     $.get(itemUrl, function (response) {
-        itemsCache = response; // cache all items for dropdown & price display
+        itemsCache = response.data; // cache all items for dropdown & price display
     });
 }
 
@@ -38,7 +38,7 @@ function loadItems() {
 function getAllOrders() {
     $.get(orderUrl, function (orders) {
         $('#order-history-list').empty();
-        orders.forEach(order => {
+        orders.data.forEach(order => {
             const row = `<tr>
                 <td>${order.id}</td>
                 <td>${order.customerId}</td>
@@ -47,7 +47,7 @@ function getAllOrders() {
             </tr>`;
             $('#order-history-list').append(row);
         });
-        $("#order-id").text("ORD-" + (orders.length + 1));
+        $("#order-id").text(orders.data.length + 1);
     });
 }
 
@@ -114,6 +114,9 @@ function saveOrder() {
     const customerId = $("#order-customer").val();
     if (!customerId) return alert("Select a customer");
 
+    const date = $("#order-date").val();
+    if (!date) return alert("Enter a valid date");
+
     const rows = $("#order-item-list tr");
     if (rows.length === 0) return alert("Add at least one item");
 
@@ -126,9 +129,9 @@ function saveOrder() {
     });
 
     const orderData = {
-        id: $("#order-id").text(),
+        // id: $("#order-id").text(),
         customerId: customerId,
-        date: $("#order-date").val(),
+        date: date,
         items: items
     };
 
@@ -137,13 +140,18 @@ function saveOrder() {
         method: 'POST',
         contentType: 'application/json',
         data: JSON.stringify(orderData),
-        success: function () {
-            alert("Order placed successfully!");
+        success: function (response) {
+            console.log(response.status);
+            console.log(response.message);
+            alert(response.message);
             initOrderPage();
         },
-        error: function (err) {
-            alert(err.responseJSON?.message || "Order failed!");
-            console.log(err);
+        error: function(error) {
+            const msg = error.responseJSON?.message || "Something went wrong";
+            const stts = error.responseJSON?.status
+            console.log(stts);
+            console.log(msg);
+            alert(msg);
         }
     });
 }

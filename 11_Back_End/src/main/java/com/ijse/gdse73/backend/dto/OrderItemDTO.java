@@ -10,6 +10,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class OrderItemDTO {
-    private String itemId;
+    private int itemId;
     private int qty;
 }

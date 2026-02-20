@@ -7,6 +7,7 @@ import java.util.List;
 public interface CustomerService {
     void saveCustomer(CustomerDTO customerDTO);
     void updateCustomer(CustomerDTO customerDTO);
-    void deleteCustomer(String id);
+    void deleteCustomer(int id);
+    CustomerDTO getCustomerById(int id);
     List<CustomerDTO> getAllCustomers();
 }

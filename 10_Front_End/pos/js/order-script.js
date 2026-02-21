@@ -8,7 +8,6 @@ $(function () {
     initOrderPage();
 });
 
-// ------------------ Initialization ------------------
 function initOrderPage() {
     loadCustomers();
     loadItems();
@@ -51,7 +50,6 @@ function getAllOrders() {
     });
 }
 
-// ------------------ Add Item Row ------------------
 function addItemRow() {
     const options = itemsCache.map(i => `<option value="${i.id}" data-price="${i.price}">${i.name}</option>`).join("");
     const itemDropdown = `<select class="item-row"><option value=''>-- Select Item --</option>${options}</select>`;
@@ -66,7 +64,6 @@ function addItemRow() {
     );
 }
 
-// ------------------ Item Selection ------------------
 $(document).on("change", ".item-row", function () {
     const row = $(this).closest("tr");
     const selected = $(this).find("option:selected");
@@ -75,18 +72,15 @@ $(document).on("change", ".item-row", function () {
     updateSubTotal(row);
 });
 
-// ------------------ Quantity Change ------------------
 $(document).on("input", ".qty", function () {
     updateSubTotal($(this).closest("tr"));
 });
 
-// ------------------ Delete Row ------------------
 function deleteItemRow(btn) {
     $(btn).closest("tr").remove();
     updateGrandTotal();
 }
 
-// ------------------ Update Subtotal ------------------
 function updateSubTotal(row) {
     const price = parseFloat(row.find(".price").text()) || 0;
     const qty = parseInt(row.find(".qty").val()) || 0;
@@ -95,7 +89,6 @@ function updateSubTotal(row) {
     updateGrandTotal();
 }
 
-// ------------------ Update Grand Total ------------------
 function updateGrandTotal() {
     let total = 0;
     $("#order-item-list .subtotal").each(function () {
@@ -104,7 +97,6 @@ function updateGrandTotal() {
     $("#order-total").text(total.toFixed(2));
 }
 
-// ------------------ Clear Items ------------------
 function clearItems() {
     initOrderPage();
 }

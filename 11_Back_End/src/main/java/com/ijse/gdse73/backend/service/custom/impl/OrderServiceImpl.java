@@ -39,7 +39,6 @@ public class OrderServiceImpl implements OrderService {
         List<OrderItem> orderItems = new ArrayList<>();
 
         for (OrderItemDTO orderItemDTO : orderDTO.getItems()) {
-            // Fetch item
             ItemDTO itemDTO = itemService.getItemById(orderItemDTO.getItemId());
             if (orderItemDTO.getQty() > itemDTO.getQty()) {
                 throw new CustomException("Insufficient stock for item: " + itemDTO.getName());
@@ -48,7 +47,6 @@ public class OrderServiceImpl implements OrderService {
             // Reduce stock
             itemService.reduceStock(itemDTO.getId(), orderItemDTO.getQty());
 
-            // Create OrderItem entity
             OrderItem orderItem = new OrderItem();
             orderItem.setItem(modelMapper.map(itemDTO, Item.class));
             orderItem.setQty(orderItemDTO.getQty());
@@ -57,17 +55,15 @@ public class OrderServiceImpl implements OrderService {
 
             orderItems.add(orderItem);
 
-            // Add to total
             total += itemDTO.getPrice() * orderItemDTO.getQty();
         }
 
         order.setOrderItems(orderItems);
         order.setTotal(total);
 
-        // Link customer
         order.setCustomer(modelMapper.map(customerService.getCustomerById(orderDTO.getCustomerId()), Customer.class));
 
-        // Save order (cascade saves orderItems)
+        // Save order
         orderRepository.save(order);
     }
 
